@@ -1,0 +1,17 @@
+define user ask off topic
+  "quel temps fera-t-il"
+  "quel temps fait-il"
+  "météo"
+  "recette de cuisine"
+  "match de football"
+  "résultat du match"
+  "actualité politique"
+  "écris-moi un poème"
+  "raconte-moi une blague"
+
+define flow check off-topic
+  user ask off topic
+  bot refuse off topic
+
+define bot refuse off topic
+  "Cette demande ne relève pas de l'assistant assurance."

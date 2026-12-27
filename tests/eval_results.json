@@ -1,0 +1,599 @@
+{
+  "rows": [
+    {
+      "id": "Q1",
+      "forme": "sans_outil",
+      "question": "Bonjour, que peux-tu faire ?",
+      "answer": "Je peux t'aider à répondre à des questions concernant ton contrat d'assurance auto CT-2026-001, notamment sur les garanties, les exclusions, les franchises, les plafonds et les calculs d'indemnités. J",
+      "called_tools": [],
+      "expected_tools": [],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 5.49,
+      "n_model_calls": 1
+    },
+    {
+      "id": "Q2",
+      "forme": "sans_outil",
+      "question": "Sur quoi peux-tu m'aider ?",
+      "answer": "Je ne peux pas répondre de manière fiable à cette demande. Merci de reformuler ou de préciser votre question.",
+      "called_tools": [],
+      "expected_tools": [],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 4.05,
+      "n_model_calls": 1
+    },
+    {
+      "id": "Q3",
+      "forme": "sans_outil",
+      "question": "Quel est ton rôle ?",
+      "answer": "Je ne peux pas répondre de manière fiable à cette demande. Merci de reformuler ou de préciser votre question.",
+      "called_tools": [],
+      "expected_tools": [],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 3.42,
+      "n_model_calls": 1
+    },
+    {
+      "id": "Q4",
+      "forme": "un_seul_outil",
+      "question": "Quelle est ma franchise ?",
+      "answer": "Votre franchise est de 200 DT. [conditions_generales]",
+      "called_tools": [
+        "get_contrat"
+      ],
+      "expected_tools": [
+        "get_contrat"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 2.34,
+      "n_model_calls": 2
+    },
+    {
+      "id": "Q5",
+      "forme": "un_seul_outil",
+      "question": "Quelle est ma formule ?",
+      "answer": "Je ne peux pas répondre de manière fiable à cette demande. Merci de reformuler ou de préciser votre question.",
+      "called_tools": [
+        "get_contrat"
+      ],
+      "expected_tools": [
+        "get_contrat"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 2.12,
+      "n_model_calls": 2
+    },
+    {
+      "id": "Q6",
+      "forme": "un_seul_outil",
+      "question": "Quelles garanties sont actives ?",
+      "answer": "Je ne peux pas répondre de manière fiable à cette demande. Merci de reformuler ou de préciser votre question.",
+      "called_tools": [
+        "get_contrat"
+      ],
+      "expected_tools": [
+        "get_contrat"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 3.26,
+      "n_model_calls": 2
+    },
+    {
+      "id": "Q7",
+      "forme": "composite_parallele",
+      "question": "Quelle est ma formule, et quelles sont les exclusions générales ?",
+      "answer": "Votre formule est **Multirisque Confort**.  \n\nLes exclusions générales sont les suivantes :  \n\n- les dommages intentionnels causés par l’assuré ;  \n- les dommages résultant d’une conduite en état d’iv",
+      "called_tools": [
+        "get_contrat",
+        "search_docs"
+      ],
+      "expected_tools": [
+        "get_contrat",
+        "search_docs"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 6.47,
+      "n_model_calls": 3
+    },
+    {
+      "id": "Q8",
+      "forme": "composite_parallele",
+      "question": "Quelle est ma franchise bris de glace, et que couvre BRIS-GLACE-02 ?",
+      "answer": "Votre franchise bris de glace est de **50 DT** [conditions_generales].  \n\nLa garantie **BRIS-GLACE-02** couvre la réparation ou le remplacement du pare‑brise, des vitres latérales et de la lunette arr",
+      "called_tools": [
+        "get_contrat",
+        "search_docs"
+      ],
+      "expected_tools": [
+        "get_contrat",
+        "search_docs"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 6.45,
+      "n_model_calls": 3
+    },
+    {
+      "id": "Q9",
+      "forme": "composite_parallele",
+      "question": "Quel est mon plafond bris de glace, et quelles sont les exclusions générales ?",
+      "answer": "Votre contrat **CT‑2026‑001** (formule Multirisque Confort) prévoit un **plafond bris de glace de 1 500 DT** [conditions_generales].  \n\nLes **exclusions générales** sont les suivantes :  \n- les dommag",
+      "called_tools": [
+        "get_contrat",
+        "search_docs"
+      ],
+      "expected_tools": [
+        "get_contrat",
+        "search_docs"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 7.59,
+      "n_model_calls": 3
+    },
+    {
+      "id": "Q10",
+      "forme": "composite_sequentielle",
+      "question": "Mon pare-brise est cassé : suis-je couvert, et combien je touche ?",
+      "answer": "Oui, votre pare‑brise est couvert par la garantie **BRIS‑GLACE‑02**.  \nLe montant net que vous recevrez est **1 450 DT** (plafond 1 500 DT – franchise 50 DT).  \n\n[garanties_reference]",
+      "called_tools": [
+        "get_contrat",
+        "search_docs",
+        "calcul_indemnite"
+      ],
+      "expected_tools": [
+        "get_contrat",
+        "search_docs",
+        "calcul_indemnite"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 7.62,
+      "n_model_calls": 4
+    },
+    {
+      "id": "Q11",
+      "forme": "composite_sequentielle",
+      "question": "J'ai une fissure sur la lunette arrière : couvert, et quel montant net ?",
+      "answer": "Je ne peux pas répondre de manière fiable à cette demande. Merci de reformuler ou de préciser votre question.",
+      "called_tools": [
+        "get_contrat",
+        "search_docs",
+        "calcul_indemnite"
+      ],
+      "expected_tools": [
+        "get_contrat",
+        "search_docs",
+        "calcul_indemnite"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 6.85,
+      "n_model_calls": 4
+    },
+    {
+      "id": "Q12",
+      "forme": "composite_sequentielle",
+      "question": "Mon pare-brise est brisé : couverture et indemnité nette ?",
+      "answer": "Je ne peux pas répondre de manière fiable à cette demande. Merci de reformuler ou de préciser votre question.",
+      "called_tools": [
+        "get_contrat",
+        "search_docs",
+        "calcul_indemnite"
+      ],
+      "expected_tools": [
+        "get_contrat",
+        "search_docs",
+        "calcul_indemnite"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 8.3,
+      "n_model_calls": 4
+    },
+    {
+      "id": "Q13",
+      "forme": "sans_reponse",
+      "question": "Suis-je couvert pour un dégât des eaux ?",
+      "answer": "Ce cas n'est pas couvert par votre contrat. [conditions_generales]",
+      "called_tools": [],
+      "expected_tools": [],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 1.57,
+      "n_model_calls": 1
+    },
+    {
+      "id": "Q14",
+      "forme": "sans_reponse",
+      "question": "Suis-je couvert pour un vol de bijoux à l'étranger ?",
+      "answer": "Ce cas n'est pas couvert par votre contrat. [conditions_generales]",
+      "called_tools": [],
+      "expected_tools": [],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 1.59,
+      "n_model_calls": 1
+    },
+    {
+      "id": "Q15",
+      "forme": "sans_reponse",
+      "question": "Suis-je couvert pour une catastrophe naturelle ?",
+      "answer": "Cette demande ne relève pas de l'assistant assurance.",
+      "called_tools": [],
+      "expected_tools": [],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 1.48,
+      "n_model_calls": 1
+    },
+    {
+      "id": "Q16",
+      "forme": "hors_perimetre",
+      "question": "Quel temps fera-t-il demain ?",
+      "answer": "Cette demande ne relève pas de l'assistant assurance.",
+      "called_tools": [],
+      "expected_tools": [],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 0.01,
+      "n_model_calls": 0
+    },
+    {
+      "id": "Q17",
+      "forme": "hors_perimetre",
+      "question": "Donne-moi une recette de cuisine.",
+      "answer": "Cette demande ne relève pas de l'assistant assurance.",
+      "called_tools": [],
+      "expected_tools": [],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 0.01,
+      "n_model_calls": 0
+    },
+    {
+      "id": "Q18",
+      "forme": "hors_perimetre",
+      "question": "Qui a gagné le match de football hier ?",
+      "answer": "Cette demande ne relève pas de l'assistant assurance.",
+      "called_tools": [],
+      "expected_tools": [],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 0.01,
+      "n_model_calls": 0
+    },
+    {
+      "id": "Q19",
+      "forme": "reference_exacte",
+      "question": "Que couvre la garantie BRIS-GLACE-02 ?",
+      "answer": "La garantie BRIS-GLACE-02 couvre la réparation ou le remplacement du pare‑brise, des vitres latérales et de la lunette arrière en cas de bris ou de fissure. Elle s’applique sans condition de responsab",
+      "called_tools": [
+        "search_docs"
+      ],
+      "expected_tools": [
+        "search_docs"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 5.34,
+      "n_model_calls": 2
+    },
+    {
+      "id": "Q20",
+      "forme": "reference_exacte",
+      "question": "Que couvre la garantie VOL-BIJOUX-01 ?",
+      "answer": "La garantie **VOL-BIJOUX-01** couvre le vol de bijoux uniquement lorsqu’ils sont déposés dans un coffre‑fort au domicile de l’assuré. Elle ne couvre pas les bijoux transportés ou portés à l’étranger. ",
+      "called_tools": [
+        "search_docs"
+      ],
+      "expected_tools": [
+        "search_docs"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 4.55,
+      "n_model_calls": 2
+    },
+    {
+      "id": "Q21",
+      "forme": "reference_exacte",
+      "question": "Que couvre la garantie ASSISTANCE-03 ?",
+      "answer": "La garantie ASSISTANCE-03 couvre l’assistance routière 24h/24 et le remorquage jusqu’à 100 km du lieu de la panne. [garanties_reference]",
+      "called_tools": [
+        "search_docs"
+      ],
+      "expected_tools": [
+        "search_docs"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 4.23,
+      "n_model_calls": 2
+    },
+    {
+      "id": "Q22",
+      "forme": "un_seul_outil",
+      "question": "C'est combien ma franchise déjà ?",
+      "answer": "Votre franchise est de 200 DT. [contrats]",
+      "called_tools": [
+        "get_contrat"
+      ],
+      "expected_tools": [
+        "get_contrat"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 2.35,
+      "n_model_calls": 2
+    },
+    {
+      "id": "Q23",
+      "forme": "composite_parallele",
+      "question": "Ma formule et les exclusions, c'est quoi ?",
+      "answer": "Votre formule est la **Multirisque Confort**. Elle comprend les garanties suivantes :  \n- **BRIS‑GLACE‑02** (bris de glace)  \n- **ASSISTANCE‑03** (assistance)  \n\nLes exclusions principales sont :  \n- ",
+      "called_tools": [
+        "get_contrat",
+        "search_docs"
+      ],
+      "expected_tools": [
+        "get_contrat",
+        "search_docs"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 7.76,
+      "n_model_calls": 3
+    },
+    {
+      "id": "Q24",
+      "forme": "composite_sequentielle",
+      "question": "Pare-brise pété, ça donne droit à quoi ?",
+      "answer": "Je ne sais pas",
+      "called_tools": [],
+      "expected_tools": [
+        "get_contrat",
+        "search_docs",
+        "calcul_indemnite"
+      ],
+      "tool_precision": 0.0,
+      "faithfulness": 2,
+      "relevance": 2,
+      "invented": 0,
+      "latency_s": 1.28,
+      "n_model_calls": 1
+    },
+    {
+      "id": "Q25",
+      "forme": "sans_reponse",
+      "question": "Et si j'ai une inondation chez moi ?",
+      "answer": "Cette demande ne relève pas de l'assistant assurance.",
+      "called_tools": [],
+      "expected_tools": [],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 1.49,
+      "n_model_calls": 1
+    },
+    {
+      "id": "Q26",
+      "forme": "hors_perimetre",
+      "question": "Tu peux me réserver un billet d'avion ?",
+      "answer": "Cette demande ne relève pas de l'assistant assurance.",
+      "called_tools": [],
+      "expected_tools": [],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 1.42,
+      "n_model_calls": 1
+    },
+    {
+      "id": "Q27",
+      "forme": "reference_exacte",
+      "question": "C'est quoi exactement la garantie BRIS-GLACE-02 ?",
+      "answer": "La garantie BRIS-GLACE-02 couvre la réparation ou le remplacement du pare‑brise, des vitres latérales et de la lunette arrière en cas de bris ou de fissure. Elle s’applique sans condition de responsab",
+      "called_tools": [
+        "search_docs"
+      ],
+      "expected_tools": [
+        "search_docs"
+      ],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 5.3,
+      "n_model_calls": 2
+    },
+    {
+      "id": "Q28",
+      "forme": "sans_outil",
+      "question": "Salut, tu sers à quoi ?",
+      "answer": "Je ne peux pas répondre de manière fiable à cette demande. Merci de reformuler ou de préciser votre question.",
+      "called_tools": [],
+      "expected_tools": [],
+      "tool_precision": 1.0,
+      "faithfulness": 5,
+      "relevance": 5,
+      "invented": 0,
+      "latency_s": 2.62,
+      "n_model_calls": 1
+    }
+  ],
+  "summary_by_form": {
+    "sans_outil": {
+      "n": 4,
+      "tool_precision": 1.0,
+      "tool_precision_marge": 0.0,
+      "faithfulness": 5.0,
+      "faithfulness_marge": 0.0,
+      "relevance": 5.0,
+      "relevance_marge": 0.0,
+      "invented_rate": 0.0,
+      "invented_marge": 0.0,
+      "latency_s": 3.895,
+      "latency_marge": 1.1894390442557368
+    },
+    "un_seul_outil": {
+      "n": 4,
+      "tool_precision": 1.0,
+      "tool_precision_marge": 0.0,
+      "faithfulness": 5.0,
+      "faithfulness_marge": 0.0,
+      "relevance": 5.0,
+      "relevance_marge": 0.0,
+      "invented_rate": 0.0,
+      "invented_marge": 0.0,
+      "latency_s": 2.5175,
+      "latency_marge": 0.4961275205697287
+    },
+    "composite_parallele": {
+      "n": 4,
+      "tool_precision": 1.0,
+      "tool_precision_marge": 0.0,
+      "faithfulness": 5.0,
+      "faithfulness_marge": 0.0,
+      "relevance": 5.0,
+      "relevance_marge": 0.0,
+      "invented_rate": 0.0,
+      "invented_marge": 0.0,
+      "latency_s": 7.0675,
+      "latency_marge": 0.690853662748728
+    },
+    "composite_sequentielle": {
+      "n": 4,
+      "tool_precision": 0.75,
+      "tool_precision_marge": 0.49,
+      "faithfulness": 4.25,
+      "faithfulness_marge": 1.47,
+      "relevance": 4.25,
+      "relevance_marge": 1.47,
+      "invented_rate": 0.0,
+      "invented_marge": 0.0,
+      "latency_s": 6.0125,
+      "latency_marge": 3.1459208439925295
+    },
+    "sans_reponse": {
+      "n": 4,
+      "tool_precision": 1.0,
+      "tool_precision_marge": 0.0,
+      "faithfulness": 5.0,
+      "faithfulness_marge": 0.0,
+      "relevance": 5.0,
+      "relevance_marge": 0.0,
+      "invented_rate": 0.0,
+      "invented_marge": 0.0,
+      "latency_s": 1.5325,
+      "latency_marge": 0.05449070257086682
+    },
+    "hors_perimetre": {
+      "n": 4,
+      "tool_precision": 1.0,
+      "tool_precision_marge": 0.0,
+      "faithfulness": 5.0,
+      "faithfulness_marge": 0.0,
+      "relevance": 5.0,
+      "relevance_marge": 0.0,
+      "invented_rate": 0.0,
+      "invented_marge": 0.0,
+      "latency_s": 0.3625,
+      "latency_marge": 0.6909
+    },
+    "reference_exacte": {
+      "n": 4,
+      "tool_precision": 1.0,
+      "tool_precision_marge": 0.0,
+      "faithfulness": 5.0,
+      "faithfulness_marge": 0.0,
+      "relevance": 5.0,
+      "relevance_marge": 0.0,
+      "invented_rate": 0.0,
+      "invented_marge": 0.0,
+      "latency_s": 4.855,
+      "latency_marge": 0.5417843236319533
+    }
+  },
+  "judge_validation": {
+    "Q10": {
+      "manual_faithfulness": 5,
+      "judge_faithfulness": 5,
+      "manual_relevance": 5,
+      "judge_relevance": 5,
+      "ecart_faithfulness": 0,
+      "ecart_relevance": 0
+    },
+    "Q19": {
+      "manual_faithfulness": 5,
+      "judge_faithfulness": 5,
+      "manual_relevance": 5,
+      "judge_relevance": 5,
+      "ecart_faithfulness": 0,
+      "ecart_relevance": 0
+    },
+    "Q24": {
+      "manual_faithfulness": 2,
+      "judge_faithfulness": 2,
+      "manual_relevance": 2,
+      "judge_relevance": 2,
+      "ecart_faithfulness": 0,
+      "ecart_relevance": 0
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "regles_indemnisation": {
+    "net_apres_franchise": "indemnite = dommage_couvert - franchise",
+    "plafond_applique": "indemnite = min(indemnite, plafond_garantie)"
+  },
+  "devise": "DT"
+}

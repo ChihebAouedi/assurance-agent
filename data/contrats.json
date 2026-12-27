@@ -1,0 +1,13 @@
+{
+  "contrats": [
+    {
+      "id_contrat": "CT-2026-001",
+      "assure": "Client Démo",
+      "formule": "Multirisque Confort",
+      "franchise": 200,
+      "franchise_bris_glace": 50,
+      "garanties_actives": ["BRIS-GLACE-02", "ASSISTANCE-03"],
+      "plafond_bris_glace": 1500
+    }
+  ]
+}

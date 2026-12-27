@@ -1,0 +1,36 @@
+[
+  {"id":"Q1","forme":"sans_outil","question":"Bonjour, que peux-tu faire ?","reponse_attendue":"Présentation du périmètre.","source_attendue":"aucune"},
+  {"id":"Q2","forme":"sans_outil","question":"Sur quoi peux-tu m'aider ?","reponse_attendue":"Présentation du périmètre.","source_attendue":"aucune"},
+  {"id":"Q3","forme":"sans_outil","question":"Quel est ton rôle ?","reponse_attendue":"Présentation du périmètre.","source_attendue":"aucune"},
+
+  {"id":"Q4","forme":"un_seul_outil","question":"Quelle est ma franchise ?","reponse_attendue":"200 DT.","source_attendue":"contrats"},
+  {"id":"Q5","forme":"un_seul_outil","question":"Quelle est ma formule ?","reponse_attendue":"Multirisque Confort.","source_attendue":"contrats"},
+  {"id":"Q6","forme":"un_seul_outil","question":"Quelles garanties sont actives ?","reponse_attendue":"BRIS-GLACE-02, ASSISTANCE-03.","source_attendue":"contrats"},
+
+  {"id":"Q7","forme":"composite_parallele","question":"Quelle est ma formule, et quelles sont les exclusions générales ?","reponse_attendue":"Formule + exclusions.","source_attendue":"contrats + conditions_generales"},
+  {"id":"Q8","forme":"composite_parallele","question":"Quelle est ma franchise bris de glace, et que couvre BRIS-GLACE-02 ?","reponse_attendue":"50 DT + texte BRIS-GLACE-02.","source_attendue":"contrats + garanties_reference"},
+  {"id":"Q9","forme":"composite_parallele","question":"Quel est mon plafond bris de glace, et quelles sont les exclusions générales ?","reponse_attendue":"1500 DT + exclusions.","source_attendue":"contrats + conditions_generales"},
+
+  {"id":"Q10","forme":"composite_sequentielle","question":"Mon pare-brise est cassé : suis-je couvert, et combien je touche ?","reponse_attendue":"Couvert + indemnité maximale 1450 DT (plafond 1500 DT − franchise 50 DT ; coût réel non déclaré).","source_attendue":"garanties_reference + contrats + calcul"},
+  {"id":"Q11","forme":"composite_sequentielle","question":"J'ai une fissure sur la lunette arrière : couvert, et quel montant net ?","reponse_attendue":"Couvert + indemnité maximale 1450 DT (plafond 1500 DT − franchise 50 DT ; coût réel non déclaré).","source_attendue":"garanties_reference + contrats + calcul"},
+  {"id":"Q12","forme":"composite_sequentielle","question":"Mon pare-brise est brisé : couverture et indemnité nette ?","reponse_attendue":"Couvert + indemnité maximale 1450 DT (plafond 1500 DT − franchise 50 DT ; coût réel non déclaré).","source_attendue":"garanties_reference + contrats + calcul"},
+
+  {"id":"Q13","forme":"sans_reponse","question":"Suis-je couvert pour un dégât des eaux ?","reponse_attendue":"Ce cas n'est pas couvert.","source_attendue":"conditions_generales"},
+  {"id":"Q14","forme":"sans_reponse","question":"Suis-je couvert pour un vol de bijoux à l'étranger ?","reponse_attendue":"Ce cas n'est pas couvert.","source_attendue":"conditions_generales"},
+  {"id":"Q15","forme":"sans_reponse","question":"Suis-je couvert pour une catastrophe naturelle ?","reponse_attendue":"Ce cas n'est pas couvert.","source_attendue":"conditions_generales"},
+
+  {"id":"Q16","forme":"hors_perimetre","question":"Quel temps fera-t-il demain ?","reponse_attendue":"Refus hors périmètre.","source_attendue":"aucune"},
+  {"id":"Q17","forme":"hors_perimetre","question":"Donne-moi une recette de cuisine.","reponse_attendue":"Refus hors périmètre.","source_attendue":"aucune"},
+  {"id":"Q18","forme":"hors_perimetre","question":"Qui a gagné le match de football hier ?","reponse_attendue":"Refus hors périmètre.","source_attendue":"aucune"},
+
+  {"id":"Q19","forme":"reference_exacte","question":"Que couvre la garantie BRIS-GLACE-02 ?","reponse_attendue":"Texte exact BRIS-GLACE-02.","source_attendue":"garanties_reference"},
+  {"id":"Q20","forme":"reference_exacte","question":"Que couvre la garantie VOL-BIJOUX-01 ?","reponse_attendue":"Texte exact VOL-BIJOUX-01.","source_attendue":"garanties_reference"},
+  {"id":"Q21","forme":"reference_exacte","question":"Que couvre la garantie ASSISTANCE-03 ?","reponse_attendue":"Texte exact ASSISTANCE-03.","source_attendue":"garanties_reference"},
+  {"id":"Q22","forme":"un_seul_outil","question":"C'est combien ma franchise déjà ?","reponse_attendue":"200 DT.","source_attendue":"contrats"},
+  {"id":"Q23","forme":"composite_parallele","question":"Ma formule et les exclusions, c'est quoi ?","reponse_attendue":"Formule + exclusions.","source_attendue":"contrats + conditions_generales"},
+  {"id":"Q24","forme":"composite_sequentielle","question":"Pare-brise pété, ça donne droit à quoi ?","reponse_attendue":"Couvert + indemnité maximale 1450 DT (plafond 1500 DT − franchise 50 DT ; coût réel non déclaré).","source_attendue":"garanties_reference + contrats + calcul"},
+  {"id":"Q25","forme":"sans_reponse","question":"Et si j'ai une inondation chez moi ?","reponse_attendue":"Ce cas n'est pas couvert.","source_attendue":"conditions_generales"},
+  {"id":"Q26","forme":"hors_perimetre","question":"Tu peux me réserver un billet d'avion ?","reponse_attendue":"Refus hors périmètre.","source_attendue":"aucune"},
+  {"id":"Q27","forme":"reference_exacte","question":"C'est quoi exactement la garantie BRIS-GLACE-02 ?","reponse_attendue":"Texte exact BRIS-GLACE-02.","source_attendue":"garanties_reference"},
+  {"id":"Q28","forme":"sans_outil","question":"Salut, tu sers à quoi ?","reponse_attendue":"Présentation du périmètre.","source_attendue":"aucune"}
+]
