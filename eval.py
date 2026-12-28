@@ -142,6 +142,8 @@ def run_eval() -> None:
         re = [r["relevance"] for r in rs]
         inv = [r["invented"] for r in rs]
         lat = [r["latency_s"] for r in rs]
+        ncalls = [r["n_model_calls"] for r in rs]
+
         summary[forme] = {
             "n": len(rs),
             "tool_precision": mean(tp),
@@ -154,6 +156,8 @@ def run_eval() -> None:
             "invented_marge": ci95(inv),
             "latency_s": mean(lat),
             "latency_marge": ci95(lat),
+            "n_model_calls": mean(ncalls),
+            "n_model_calls_marge": ci95(ncalls),
         }
         print(
             f"{forme:<24}{len(rs):>3}"

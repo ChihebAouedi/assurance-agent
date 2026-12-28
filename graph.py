@@ -176,6 +176,10 @@ def call_model(state: MessagesState) -> dict:
 
 def call_guarded_model(state: MessagesState) -> dict:
     last = state["messages"][-1].content
+    if not last or not str(last).strip():
+        return {"messages": [AIMessage(
+            content="Merci de saisir une question valide."
+        )]}
     if is_off_topic(last):
         return {"messages": [AIMessage(content=REFUSAL_MESSAGE)]}
     msg = agent_runnable.invoke(state)

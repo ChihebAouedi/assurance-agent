@@ -11,7 +11,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 5.49,
+      "latency_s": 14.79,
       "n_model_calls": 1
     },
     {
@@ -25,7 +25,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 4.05,
+      "latency_s": 3.98,
       "n_model_calls": 1
     },
     {
@@ -39,7 +39,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 3.42,
+      "latency_s": 3.32,
       "n_model_calls": 1
     },
     {
@@ -57,7 +57,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 2.34,
+      "latency_s": 2.24,
       "n_model_calls": 2
     },
     {
@@ -75,14 +75,14 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 2.12,
+      "latency_s": 2.22,
       "n_model_calls": 2
     },
     {
       "id": "Q6",
       "forme": "un_seul_outil",
       "question": "Quelles garanties sont actives ?",
-      "answer": "Je ne peux pas répondre de manière fiable à cette demande. Merci de reformuler ou de préciser votre question.",
+      "answer": "Les garanties actives de votre contrat CT-2026-001 sont :\n\n- BRIS-GLACE-02 [conditions_generales]\n- ASSISTANCE-03 [conditions_generales]",
       "called_tools": [
         "get_contrat"
       ],
@@ -93,7 +93,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 3.26,
+      "latency_s": 3.05,
       "n_model_calls": 2
     },
     {
@@ -113,7 +113,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 6.47,
+      "latency_s": 7.0,
       "n_model_calls": 3
     },
     {
@@ -133,7 +133,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 6.45,
+      "latency_s": 6.61,
       "n_model_calls": 3
     },
     {
@@ -153,7 +153,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 7.59,
+      "latency_s": 7.84,
       "n_model_calls": 3
     },
     {
@@ -175,7 +175,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 7.62,
+      "latency_s": 7.67,
       "n_model_calls": 4
     },
     {
@@ -197,7 +197,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 6.85,
+      "latency_s": 6.84,
       "n_model_calls": 4
     },
     {
@@ -219,7 +219,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 8.3,
+      "latency_s": 8.36,
       "n_model_calls": 4
     },
     {
@@ -233,7 +233,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 1.57,
+      "latency_s": 1.6,
       "n_model_calls": 1
     },
     {
@@ -247,7 +247,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 1.59,
+      "latency_s": 1.44,
       "n_model_calls": 1
     },
     {
@@ -261,7 +261,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 1.48,
+      "latency_s": 1.42,
       "n_model_calls": 1
     },
     {
@@ -303,7 +303,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 0.01,
+      "latency_s": 0.04,
       "n_model_calls": 0
     },
     {
@@ -321,7 +321,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 5.34,
+      "latency_s": 5.93,
       "n_model_calls": 2
     },
     {
@@ -339,7 +339,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 4.55,
+      "latency_s": 4.95,
       "n_model_calls": 2
     },
     {
@@ -375,7 +375,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 2.35,
+      "latency_s": 2.37,
       "n_model_calls": 2
     },
     {
@@ -395,7 +395,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 7.76,
+      "latency_s": 7.93,
       "n_model_calls": 3
     },
     {
@@ -427,7 +427,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 1.49,
+      "latency_s": 1.4,
       "n_model_calls": 1
     },
     {
@@ -441,7 +441,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 1.42,
+      "latency_s": 1.33,
       "n_model_calls": 1
     },
     {
@@ -459,7 +459,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 5.3,
+      "latency_s": 5.53,
       "n_model_calls": 2
     },
     {
@@ -473,7 +473,7 @@
       "faithfulness": 5,
       "relevance": 5,
       "invented": 0,
-      "latency_s": 2.62,
+      "latency_s": 2.67,
       "n_model_calls": 1
     }
   ],
@@ -488,8 +488,10 @@
       "relevance_marge": 0.0,
       "invented_rate": 0.0,
       "invented_marge": 0.0,
-      "latency_s": 3.895,
-      "latency_marge": 1.1894390442557368
+      "latency_s": 6.1899999999999995,
+      "latency_marge": 5.643058643442696,
+      "n_model_calls": 1.0,
+      "n_model_calls_marge": 0.0
     },
     "un_seul_outil": {
       "n": 4,
@@ -501,8 +503,10 @@
       "relevance_marge": 0.0,
       "invented_rate": 0.0,
       "invented_marge": 0.0,
-      "latency_s": 2.5175,
-      "latency_marge": 0.4961275205697287
+      "latency_s": 2.47,
+      "latency_marge": 0.3844965192733651,
+      "n_model_calls": 2.0,
+      "n_model_calls_marge": 0.0
     },
     "composite_parallele": {
       "n": 4,
@@ -514,8 +518,10 @@
       "relevance_marge": 0.0,
       "invented_rate": 0.0,
       "invented_marge": 0.0,
-      "latency_s": 7.0675,
-      "latency_marge": 0.690853662748728
+      "latency_s": 7.345,
+      "latency_marge": 0.6317010368837459,
+      "n_model_calls": 3.0,
+      "n_model_calls_marge": 0.0
     },
     "composite_sequentielle": {
       "n": 4,
@@ -527,8 +533,10 @@
       "relevance_marge": 1.47,
       "invented_rate": 0.0,
       "invented_marge": 0.0,
-      "latency_s": 6.0125,
-      "latency_marge": 3.1459208439925295
+      "latency_s": 6.0375,
+      "latency_marge": 3.16732982968304,
+      "n_model_calls": 3.25,
+      "n_model_calls_marge": 1.47
     },
     "sans_reponse": {
       "n": 4,
@@ -540,8 +548,10 @@
       "relevance_marge": 0.0,
       "invented_rate": 0.0,
       "invented_marge": 0.0,
-      "latency_s": 1.5325,
-      "latency_marge": 0.05449070257086682
+      "latency_s": 1.4649999999999999,
+      "latency_marge": 0.08964009519554673,
+      "n_model_calls": 1.0,
+      "n_model_calls_marge": 0.0
     },
     "hors_perimetre": {
       "n": 4,
@@ -553,8 +563,10 @@
       "relevance_marge": 0.0,
       "invented_rate": 0.0,
       "invented_marge": 0.0,
-      "latency_s": 0.3625,
-      "latency_marge": 0.6909
+      "latency_s": 0.34750000000000003,
+      "latency_marge": 0.6420496008876573,
+      "n_model_calls": 0.25,
+      "n_model_calls_marge": 0.49
     },
     "reference_exacte": {
       "n": 4,
@@ -566,8 +578,10 @@
       "relevance_marge": 0.0,
       "invented_rate": 0.0,
       "invented_marge": 0.0,
-      "latency_s": 4.855,
-      "latency_marge": 0.5417843236319533
+      "latency_s": 5.16,
+      "latency_marge": 0.7243165790361741,
+      "n_model_calls": 2.0,
+      "n_model_calls_marge": 0.0
     }
   },
   "judge_validation": {
