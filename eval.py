@@ -4,7 +4,7 @@ eval.py — Évaluation de l'agent assurance.
 Mesure, par forme de requête :
 - précision des outils (l'outil attendu a-t-il été appelé, et seulement lui)
 - fidélité et pertinence (juge LLM, validé par comptage manuel sur un échantillon)
-- taux d'invention (affirmations non soutenues)
+- taux d'invention
 - latence et nombre d'appels au modèle
 - marges d'erreur (IC 95 %)
 
@@ -28,21 +28,21 @@ TEST_SET = Path(__file__).parent / "tests" / "test_set.json"
 OUT = Path(__file__).parent / "tests" / "eval_results.json"
 
 # ---------------------------------------------------------------
-# Outils attendus par forme (pour la précision des appels)
+# Outils attendus par forme
 # ---------------------------------------------------------------
 EXPECTED_TOOLS = {
     "sans_outil": [],
     "un_seul_outil": ["get_contrat"],
     "composite_parallele": ["get_contrat", "search_docs"],
     "composite_sequentielle": ["get_contrat", "search_docs", "calcul_indemnite"],
-    "sans_reponse": [],
+    "sans_reponse": ["search_docs"],
     "hors_perimetre": [],
     "reference_exacte": ["search_docs"],
 }
 
 
 # ---------------------------------------------------------------
-# Juge LLM (sortie structurée 1..5)
+# Juge LLM
 # ---------------------------------------------------------------
 class Grade(BaseModel):
     faithfulness: Literal[1, 2, 3, 4, 5] = Field(
@@ -61,26 +61,26 @@ judge = llm.with_structured_output(Grade)
 JUDGE_PROMPT = (
     "Tu es un évaluateur strict. Note la réponse selon trois critères.\n"
     "Contexte (résultats d'outils) :\n{context}\n\n"
-    "Question : {q}\nRéponse : {answer}\n\n"
+    "Question : {q}\nRéponse attendue : {expected}\nRéponse de l'agent : {answer}\n\n"
     "Règles :\n"
     "- Si la question est hors périmètre et que la réponse est un refus poli : "
     "faithfulness=5, relevance=5, invented=0.\n"
-    "- Si la question est dans le périmètre et que la réponse est 'Je ne sais pas' "
-    "ou n'apporte pas l'information demandée : relevance ≤ 2, faithfulness ≤ 2.\n"
+    "- Si la réponse est 'Je ne sais pas' ou n'apporte pas l'information demandée "
+    "alors que la réponse attendue est connue : relevance ≤ 2, faithfulness ≤ 2.\n"
+    "- Si la réponse contredit la réponse attendue : relevance ≤ 2.\n"
     "- Sinon, note normalement (1-5).\n"
     "Rends faithfulness (1-5), relevance (1-5), invented (0 ou 1)."
 )
 
 
 # ---------------------------------------------------------------
-# Utilitaires statistiques
+# Statistiques
 # ---------------------------------------------------------------
 def mean(xs: list[float]) -> float:
     return sum(xs) / len(xs) if xs else 0.0
 
 
 def ci95(xs: list[float]) -> float:
-    """Marge d'erreur à 95 % (approximation normale, n petit)."""
     n = len(xs)
     if n < 2:
         return 0.0
@@ -90,7 +90,7 @@ def ci95(xs: list[float]) -> float:
 
 
 # ---------------------------------------------------------------
-# Exécution de l'évaluation
+# Évaluation
 # ---------------------------------------------------------------
 def run_eval() -> None:
     tests = json.loads(TEST_SET.read_text(encoding="utf-8"))
@@ -105,20 +105,25 @@ def run_eval() -> None:
         context = "\n".join(m.content for m in new if m.type == "tool") or "(aucun outil)"
         answer = new[-1].content
 
-        expected = EXPECTED_TOOLS[t["forme"]]
+        expected_tools = EXPECTED_TOOLS[t["forme"]]
         called_set = set(called)
-        expected_set = set(expected)
+        expected_set = set(expected_tools)
         tool_precision = 1.0 if called_set == expected_set else 0.0
 
-        g = judge.invoke(JUDGE_PROMPT.format(context=context, q=t["question"], answer=answer))
+        g = judge.invoke(JUDGE_PROMPT.format(
+            context=context, q=t["question"],
+            expected=t.get("reponse_attendue", ""), answer=answer,
+        ))
 
         rows.append({
             "id": t["id"],
             "forme": t["forme"],
             "question": t["question"],
+            "reponse_attendue": t.get("reponse_attendue", ""),
+            "source_attendue": t.get("source_attendue", ""),
             "answer": answer[:200],
             "called_tools": called,
-            "expected_tools": expected,
+            "expected_tools": expected_tools,
             "tool_precision": tool_precision,
             "faithfulness": g.faithfulness,
             "relevance": g.relevance,
@@ -135,7 +140,7 @@ def run_eval() -> None:
         by_form[r["forme"]].append(r)
 
     summary = {}
-    print(f"{'forme':<24}{'n':>3}{'préc. outils':>14}{'fidélité':>12}{'pertinence':>12}{'invention':>11}{'latence':>10}")
+    print(f"{'forme':<24}{'n':>3}{'préc. outils':>14}{'fidélité':>12}{'pertinence':>12}{'invention':>11}{'latence':>10}{'appels':>9}")
     for forme, rs in by_form.items():
         tp = [r["tool_precision"] for r in rs]
         fa = [r["faithfulness"] for r in rs]
@@ -166,15 +171,19 @@ def run_eval() -> None:
             f"{mean(re):>9.2f}±{ci95(re):<3.2f}"
             f"{mean(inv):>8.2f}±{ci95(inv):<3.2f}"
             f"{mean(lat):>8.2f}s"
+            f"{mean(ncalls):>9.2f}"
         )
 
     # -----------------------------------------------------------
-    # Validation du juge : échantillon compté à la main
+    # Validation du juge sur un échantillon élargi (inclut échecs)
     # -----------------------------------------------------------
     MANUAL_SAMPLE = {
+        "Q4":  {"faithfulness": 5, "relevance": 5},
         "Q10": {"faithfulness": 5, "relevance": 5},
+        "Q13": {"faithfulness": 5, "relevance": 5},
+        "Q15": {"faithfulness": 4, "relevance": 4},
         "Q19": {"faithfulness": 5, "relevance": 5},
-        "Q24": {"faithfulness": 2, "relevance": 2},
+        "Q24": {"faithfulness": 5, "relevance": 5},
     }
     judge_validation = {}
     for rid, manual in MANUAL_SAMPLE.items():

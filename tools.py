@@ -31,7 +31,7 @@ TOP_K_RETRIEVE = 20
 TOP_N_RERANK = 4
 
 # ---------------------------------------------------------------
-# Index RAG (hors ligne : charger -> découper -> encoder -> indexer)
+# Index RAG (hors ligne)
 # ---------------------------------------------------------------
 _embedder = HuggingFaceEmbeddings(
     model_name=EMBED_MODEL,
@@ -135,6 +135,17 @@ def calcul_indemnite(
     À utiliser pour calculer un montant net après franchise.
     Ne PAS utiliser pour rechercher une clause (utiliser search_docs).
     """
+    if dommage_couvert < 0 or franchise < 0:
+        return json.dumps(
+            {
+                "erreur": "Valeurs invalides : dommage_couvert et franchise doivent être positifs.",
+                "dommage_couvert": dommage_couvert,
+                "franchise": franchise,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+
     net = dommage_couvert - franchise
     if net < 0:
         net = 0.0

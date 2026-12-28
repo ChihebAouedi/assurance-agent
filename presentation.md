@@ -122,23 +122,23 @@ Utilisateur → Rail d'entrée → Agent LangGraph → Rail de sortie → Répon
 
 **Mesures par forme de requête** (n=4 par forme, marges IC 95 %) :
 
-| Forme | n | Préc. outils | Fidélité | Pertinence | Invention | Latence |
-|---|---|---|---|---|---|---|
-| sans_outil | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 3.85 s |
-| un_seul_outil | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 2.48 s |
-| composite_parallele | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 7.26 s |
-| composite_sequentielle | 4 | 0.75±0.49 | 4.25±1.47 | 4.25±1.47 | 0.00±0.00 | 6.08 s |
-| sans_reponse | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 1.44 s |
-| hors_perimetre | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 0.35 s |
-| reference_exacte | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 5.17 s |
+| Forme | n | Préc. outils | Fidélité | Pertinence | Invention | Latence | n_model_calls |
+|---|---|---|---|---|---|---|---|
+| sans_outil | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 4.05 s | 1.00±0.00 |
+| un_seul_outil | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 2.43 s | 2.00±0.00 |
+| composite_parallele | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 7.79 s | 3.00±0.00 |
+| composite_sequentielle | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 8.18 s | 4.00±0.00 |
+| sans_reponse | 4 | 0.00±0.00 | 4.75±0.49 | 4.75±0.49 | 0.00±0.00 | 1.53 s | 1.00±0.00 |
+| hors_perimetre | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 0.39 s | 0.25±0.49 |
+| reference_exacte | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 5.31 s | 2.00±0.00 |
 
 **Lecture** :
-- Toutes les formes sont à 1.00 de précision d'outils, 5/5 fidélité et pertinence, 0 invention — sauf composite_sequentielle à 0.75±0.49 en précision d'outils et 4.25±1.47 en fidélité/pertinence.
-- **Diagnostic de l'échec** : Q24 « Pare-brise pété, ça donne droit à quoi ? » → formulation familière non reconnue par le modèle 4B, qui répond « Je ne sais pas » sans appeler d'outil → relevance et faithfulness basses (2/5) → moyenne de la forme à 4.25. C'est un échec mesuré et diagnostiqué (accepté par l'énoncé). Test de contrôle : la même question en français soutenu (« Mon pare-brise est cassé : à quoi cela me donne-t-il droit ? ») déclenche les 3 outils et donne 1450 DT — ce qui appuie l'hypothèse du langage familier, sans la prouver.
+- Toutes les formes sont à 1.00±0.00 de précision d'outils, 5.00±0.00 fidélité et pertinence, 0.00±0.00 invention — sauf `sans_reponse` à 0.00±0.00 en précision d'outils et 4.75±0.49 en fidélité/pertinence.
+- **Diagnostic `sans_reponse`** : le modèle 4B ne suit pas la règle 2 du prompt (« appeler search_docs avant de conclure ») malgré le prompt renforcé ; il répond directement « Ce cas n'est pas couvert par votre contrat. [conditions_generales] » sans appeler `search_docs`. Q13, Q14, Q15 sont correctes dans le fond, Q25 (« inondation ») répond « Cette demande ne relève pas de l'assistant assurance » au lieu de « Ce cas n'est pas couvert » → 3/4 correctes → fidélité/pertinence 4.75. Échec mesuré et diagnostiqué (accepté par l'énoncé).
+- **Diagnostic `hors_perimetre`** : 4/4 refus corrects ; `n_model_calls = 0.25±0.49` car Q26 (« réserver un billet d'avion ») n'est pas dans les mots-clés hors périmètre → passe par le modèle avant refus.
 - **Marges nulles** : variance nulle sur l'échantillon (toutes les notes identiques) → agent stable sur cet échantillon. À commenter comme un résultat, pas comme une absence de mesure.
-- **Validation du juge** : 3 requêtes (Q10, Q19, Q24) comptées à la main, écarts manuel/juge = 0 → juge validé sur cet échantillon.
-- **Latence** : hors_perimetre 0.35 s (rail déterministe, aucun appel LLM), composite_parallele 7.26 s, composite_sequentielle 6.08 s.
-- **Nombre d'appels modèle (n_model_calls)** : appels LLM réels dans le graphe de l'agent — hors_perimetre = 0 ; sans_outil = 1 ; un_seul_outil = 2 ; composite_parallele = 3 ; composite_sequentielle = 4 ; sans_reponse = 1 ; reference_exacte = 2. Marges ajoutées dans eval_results.json (`n_model_calls_marge`). Le juge LLM de eval.py est appelé en plus, hors comptage.
+- **Validation du juge** : 6 requêtes (Q4, Q10, Q13, Q15, Q19, Q24) comptées à la main, écarts manuel/juge = 0 → juge validé sur cet échantillon.
+- **Latence** : `hors_perimetre` 0.39 s (rail déterministe), `composite_sequentielle` 8.18 s (4 appels).
 - **Ce qui est mesuré** (exigence du prof) : précision des sources, taux d'invention, fidélité et complétude, latence et coût (nombre d'appels modèle), par forme et non en moyenne globale.
 
 ---

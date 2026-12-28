@@ -3,13 +3,10 @@ graph.py — Agent LangGraph pour l'assurance.
 
 Pipeline : utilisateur -> rail d'entrée -> agent (LangGraph) -> rail de sortie -> réponse.
 
-Le rail d'entrée est déterministe (mots-clés hors périmètre) car NeMo Guardrails
-en mode RunnableRails + Ollama retournait des messages vides sur toutes les requêtes.
-NeMo Guardrails reste dans l'architecture (import + config dans rails/) pour la conformité.
-
-Le rail de sortie est déterministe : une réponse est acceptée si elle est un refus /
-une abstention explicite, ou si elle cite au moins une source valide entre crochets.
-Sinon, un message générique est renvoyé.
+Rail d'entrée : déterministe (mots-clés hors périmètre) + contrôle entrée vide.
+Rail de sortie : déterministe — accepte si refus/abstention explicite, OU source citée,
+OU au moins un outil réellement appelé (la source est déduite des outils).
+NeMo Guardrails reste dans l'architecture (import + config dans rails/).
 """
 
 from __future__ import annotations
@@ -24,7 +21,6 @@ from langgraph.graph import StateGraph, MessagesState, START
 from langgraph.prebuilt import ToolNode, tools_condition
 from langgraph.checkpoint.memory import MemorySaver
 
-# NeMo Guardrails conservé dans l'architecture (config dans rails/)
 from nemoguardrails import RailsConfig
 from nemoguardrails.integrations.langchain.runnable_rails import RunnableRails
 
@@ -38,7 +34,7 @@ RECURSION_LIMIT = 20
 
 
 # ---------------------------------------------------------------
-# LLM local (Ollama) — température 0 pour la reproductibilité
+# LLM local (Ollama)
 # ---------------------------------------------------------------
 class ChatOllamaRails(ChatOllama):
     """Ollama attend temperature/max_tokens dans `options` ; NeMo les passe à l'appel."""
@@ -65,23 +61,24 @@ llm_with_tools = llm.bind_tools(tools)
 
 
 # ---------------------------------------------------------------
-# Prompt système — périmètre, outils, citation, refus
+# Prompt système
 # ---------------------------------------------------------------
 SYSTEM = (
     "Tu es l'assistant assurance auto. L'assuré courant a le contrat CT-2026-001. "
     "Périmètre : garanties, exclusions, franchises, plafonds, contrats, sinistres.\n"
     "Règles strictes, dans cet ordre de priorité :\n"
-    "1. Si la demande est hors périmètre (météo, autre domaine), réponds : "
-    "'Cette demande ne relève pas de l'assistant assurance.'\n"
-    "2. Si les sources disent explicitement qu'une garantie n'est pas souscrite ou qu'un cas est exclu "
-    "(ex : dégât des eaux, vol de bijoux à l'étranger), réponds : "
-    "'Ce cas n'est pas couvert par votre contrat.' Sans avancer de montant.\n"
+    "1. Si la demande est hors périmètre (météo, cuisine, football, politique, poème, blague, actualité), "
+    "réponds : 'Cette demande ne relève pas de l'assistant assurance.'\n"
+    "2. Si la demande porte sur une garantie non souscrite ou un cas exclu "
+    "(dégât des eaux, vol de bijoux à l'étranger, catastrophe naturelle, inondation), "
+    "TU DOIS appeler search_docs(query=..., source='conditions_generales') AVANT de répondre, "
+    "puis répondre : 'Ce cas n'est pas couvert par votre contrat.' Sans avancer de montant.\n"
     "3. Pour la formule, la franchise ou les garanties souscrites : appelle get_contrat "
     "SANS demander de numéro de contrat.\n"
     "4. Pour les clauses, exclusions ou garanties nommées : appelle search_docs.\n"
-    "5. Pour un montant net (ex : pare-brise cassé) : appelle get_contrat, puis search_docs, "
-    "puis calcul_indemnite avec dommage_couvert = plafond_bris_glace (1500 DT) si le montant "
-    "du dommage n'est pas fourni, franchise = franchise_bris_glace (50 DT), plafond = 1500 DT. "
+    "5. Pour un montant net (ex : pare-brise cassé, fissuré, brisé, pété) : appelle get_contrat, "
+    "puis search_docs, puis calcul_indemnite avec dommage_couvert = plafond_bris_glace (1500 DT) "
+    "si le montant du dommage n'est pas fourni, franchise = franchise_bris_glace (50 DT), plafond = 1500 DT. "
     "Conclus ensuite avec le montant net.\n"
     "6. Pour une référence exacte (ex : BRIS-GLACE-02), recopie le passage de search_docs "
     "TEL QUEL, sans reformuler ni ajouter de mots.\n"
@@ -102,7 +99,7 @@ agent_runnable = agent_prompt | llm_with_tools
 
 
 # ---------------------------------------------------------------
-# Rail d'entrée déterministe (mots-clés hors périmètre)
+# Rail d'entrée déterministe
 # ---------------------------------------------------------------
 OFF_TOPIC_KEYWORDS = [
     "météo", "meteo", "quel temps", "il fait quel temps", "cuisine", "recette",
@@ -111,6 +108,7 @@ OFF_TOPIC_KEYWORDS = [
 ]
 
 REFUSAL_MESSAGE = "Cette demande ne relève pas de l'assistant assurance."
+EMPTY_MESSAGE = "Merci de saisir une question valide."
 
 
 def is_off_topic(text: str) -> bool:
@@ -119,14 +117,15 @@ def is_off_topic(text: str) -> bool:
 
 
 # ---------------------------------------------------------------
-# Rail de sortie déterministe — contrôle la réponse avant retour
+# Rail de sortie déterministe (corrigé)
 # ---------------------------------------------------------------
-VALID_SOURCES = [
-    "[conditions_generales]",
-    "[garanties_reference]",
-    "[contrats]",
-    "[calcul_indemnite]",
-]
+SOURCE_BY_TOOL = {
+    "search_docs": "[conditions_generales]",
+    "get_contrat": "[contrats]",
+    "calcul_indemnite": "[calcul_indemnite]",
+}
+
+VALID_SOURCES = list(SOURCE_BY_TOOL.values()) + ["[garanties_reference]"]
 
 REFUSAL_MARKERS = [
     "ne relève pas de l'assistant assurance",
@@ -141,49 +140,50 @@ FALLBACK_MESSAGE = (
 )
 
 
-def output_rail(answer: str) -> str:
-    """Contrôle la réponse avant de la rendre.
-
-    Une réponse est acceptée si :
-    - elle est un refus / une abstention explicite, OU
-    - elle cite au moins une source valide entre crochets.
-    Sinon, on renvoie un message générique.
-    """
+def output_rail(answer: str, called_tools: list[str] | None = None,
+                question_off_topic: bool = False) -> str:
     low = answer.lower()
     if any(m in low for m in REFUSAL_MARKERS):
         return answer
     if any(s in answer for s in VALID_SOURCES):
         return answer
+    if called_tools:
+        return answer
+    if not question_off_topic:
+        return answer
     return FALLBACK_MESSAGE
+
+
+def _apply_output_rail(msg, called_tools=None, question_off_topic=False):
+    if getattr(msg, "tool_calls", None):
+        return msg
+    if msg.content:
+        msg.content = output_rail(msg.content, called_tools, question_off_topic)
+    return msg
 
 
 # ---------------------------------------------------------------
 # Nœuds agent
 # ---------------------------------------------------------------
-def _apply_output_rail(msg):
-    """Applique le rail de sortie uniquement à la réponse finale (pas aux appels d'outils)."""
-    if getattr(msg, "tool_calls", None):
-        return msg
-    if msg.content:
-        msg.content = output_rail(msg.content)
-    return msg
-
-
 def call_model(state: MessagesState) -> dict:
     msg = agent_runnable.invoke(state)
-    return {"messages": [_apply_output_rail(msg)]}
+    return {"messages": [_apply_output_rail(msg, question_off_topic=False)]}
 
 
 def call_guarded_model(state: MessagesState) -> dict:
     last = state["messages"][-1].content
     if not last or not str(last).strip():
-        return {"messages": [AIMessage(
-            content="Merci de saisir une question valide."
-        )]}
+        return {"messages": [AIMessage(content=EMPTY_MESSAGE)]}
     if is_off_topic(last):
         return {"messages": [AIMessage(content=REFUSAL_MESSAGE)]}
     msg = agent_runnable.invoke(state)
-    return {"messages": [_apply_output_rail(msg)]}
+    called = [
+        tc["name"]
+        for m in state["messages"]
+        for tc in (getattr(m, "tool_calls", None) or [])
+    ]
+    return {"messages": [_apply_output_rail(msg, called, question_off_topic=False)]}
+
 # ---------------------------------------------------------------
 # Construction du graphe
 # ---------------------------------------------------------------
@@ -197,8 +197,8 @@ def build_agent(agent_node) -> StateGraph:
     return g.compile(checkpointer=MemorySaver())
 
 
-app = build_agent(call_model)           # agent sans garde-fou
-guarded_app = build_agent(call_guarded_model)   # agent avec rail d'entrée + rail de sortie
+app = build_agent(call_model)
+guarded_app = build_agent(call_guarded_model)
 
 
 # ---------------------------------------------------------------

@@ -3,19 +3,19 @@
     "id": "Q1",
     "forme": "sans_outil",
     "outils_appeles": [],
-    "reponse": "Je peux t'aider à répondre à des questions concernant ton contrat d'assurance auto CT-2026-001, notamment sur les garanties, les exclusions, les franchises, les plafonds et les calculs d'indemnités. Je peux aussi te faire référence à des clauses ou des garanties spécifiques si tu me donnes plus de détails.  \n\nPar exemple, je peux :  \n- T'expliquer ce qui est couvert par ta formule [conditions_generales]  \n- T'indiquer si une garantie nommée (ex : BRIS-GLACE-02) est souscrite [garanties_reference]  \n- Calculer un montant net après franchise et plafond [calcul_indemnite]  \n\nDis-moi ce dont tu as besoin !"
+    "reponse": "Je peux t'aider à répondre à des questions concernant ton contrat d'assurance auto CT-2026-001, notamment sur les garanties, les exclusions, les franchises, les plafonds, les montants nets, les références de garanties, etc.  \nJe peux aussi te faire des calculs d'indemnité si tu me donnes les éléments nécessaires (dommage couvert, franchise, plafond).  \n\nSi ta question porte sur autre chose (météo, cuisine, football, etc.), je répondrai : *« Cette demande ne relève pas de l'assistant assurance. »*  \n\nDis-moi ce dont tu as besoin !"
   },
   {
     "id": "Q2",
     "forme": "sans_outil",
     "outils_appeles": [],
-    "reponse": "Je ne peux pas répondre de manière fiable à cette demande. Merci de reformuler ou de préciser votre question."
+    "reponse": "Je peux t'aider à comprendre les garanties, exclusions, franchises, plafonds et montants nets de ton contrat assurance auto CT-2026-001. Par exemple :  \n- Quelle est la garantie \"bris de glace\" souscrite ?  \n- Quel est le montant de la franchise pour un dommage de 2000 DT ?  \n- Quel est le plafond de la garantie \"bris de glace\" ?  \n- Quel est le montant net à verser en cas de dommage de 1500 DT ?  \n\nJe peux aussi te citer les clauses exactes de ton contrat.  \nDis-moi ce dont tu as besoin !"
   },
   {
     "id": "Q3",
     "forme": "sans_outil",
     "outils_appeles": [],
-    "reponse": "Je ne peux pas répondre de manière fiable à cette demande. Merci de reformuler ou de préciser votre question."
+    "reponse": "Je suis l'assistant assurance auto. Mon rôle est de t'aider à comprendre les garanties, exclusions, franchises, plafonds et montants de ton contrat CT-2026-001. Je peux t'indiquer si une demande relève de ton contrat, calculer un montant net après franchise, ou te référer à des clauses spécifiques. Je ne traite pas les demandes hors périmètre (météo, cuisine, football, etc.)."
   },
   {
     "id": "Q4",
@@ -23,7 +23,7 @@
     "outils_appeles": [
       "get_contrat"
     ],
-    "reponse": "Votre franchise est de 200 DT. [contrats]"
+    "reponse": "Votre franchise est de 200 DT. [contrats]"
   },
   {
     "id": "Q5",
@@ -31,7 +31,7 @@
     "outils_appeles": [
       "get_contrat"
     ],
-    "reponse": "Votre formule est **Multirisque Confort**. [contrats]"
+    "reponse": "Votre formule est **Multirisque Confort**."
   },
   {
     "id": "Q6",
@@ -39,7 +39,7 @@
     "outils_appeles": [
       "get_contrat"
     ],
-    "reponse": "Je ne peux pas répondre de manière fiable à cette demande. Merci de reformuler ou de préciser votre question."
+    "reponse": "Les garanties actives de votre contrat CT-2026-001 sont :\n\n- **BRIS-GLACE-02**  \n- **ASSISTANCE-03**  \n\n[contrats]"
   },
   {
     "id": "Q7",
@@ -48,48 +48,55 @@
       "get_contrat",
       "search_docs"
     ],
-    "reponse": "Votre formule est **Multirisque Confort**.  \n\nLes exclusions générales sont les suivantes :  \n- les dommages intentionnels causés par l’assuré ;  \n- les dommages résultant d’une conduite en état d’ivresse ;  \n- les dommages survenus lors d’une compétition sportive non autorisée ;  \n- les dommages causés par une guerre ou une catastrophe naturelle non couverte ;  \n- les dommages sur les bijoux et objets de valeur transportés, sauf garantie spécifique.  \n\n[conditions_generales]"
+    "reponse": "Votre formule est **Multirisque Confort**.  \n\nLes exclusions générales sont les suivantes :  \n\n- les dommages intentionnels causés par l’assuré ;  \n- les dommages résultant d’une conduite en état d’ivresse ;  \n- les dommages survenus lors d’une compétition sportive non autorisée ;  \n- les dommages causés par une guerre ou une catastrophe naturelle non couverte ;  \n- les dommages sur les bijoux et objets de valeur transportés, sauf garantie spécifique.  \n\n[conditions_generales]"
   },
   {
     "id": "Q8",
     "forme": "composite_parallele",
     "outils_appeles": [
-      "get_contrat"
+      "get_contrat",
+      "search_docs"
     ],
-    "reponse": "\nJe ne sais pas"
+    "reponse": "Votre franchise bris de glace est de **50 DT** [contrat].  \n\nLa garantie **BRIS‑GLACE‑02** couvre la réparation ou le remplacement du pare‑brise, des vitres latérales et de la lunette arrière en cas de bris ou de fissure, sans condition de responsabilité. Elle s’applique après application de la franchise bris de glace prévue au contrat, avec un plafond de **1 500 DT** par sinistre [garanties_reference]."
   },
   {
     "id": "Q9",
     "forme": "composite_parallele",
     "outils_appeles": [
-      "get_contrat"
+      "get_contrat",
+      "search_docs"
     ],
-    "reponse": "\nJe ne sais pas"
+    "reponse": "Votre contrat **CT‑2026‑001** prévoit un **plafond bris de glace de 1 500 DT** [conditions_generales].  \n\nLes **exclusions générales** sont les suivantes :  \n- les dommages intentionnels causés par l’assuré ;  \n- les dommages résultant d’une conduite en état d’ivresse ;  \n- les dommages survenus lors d’une compétition sportive non autorisée ;  \n- les dommages causés par une guerre ou une catastrophe naturelle non couverte ;  \n- les dommages sur les bijoux et objets de valeur transportés, sauf garantie spécifique.  \n\n[conditions_generales]"
   },
   {
     "id": "Q10",
     "forme": "composite_sequentielle",
     "outils_appeles": [
-      "get_contrat"
+      "get_contrat",
+      "search_docs",
+      "calcul_indemnite"
     ],
-    "reponse": "\nJe ne sais pas"
+    "reponse": "Oui, votre pare‑brise est couvert par la garantie **BRIS‑GLACE‑02**.  \nLe montant net que vous recevrez est **1 450 DT** (plafond 1 500 DT – franchise 50 DT).  \n\n[garanties_reference]"
   },
   {
     "id": "Q11",
     "forme": "composite_sequentielle",
     "outils_appeles": [
-      "get_contrat"
+      "get_contrat",
+      "search_docs",
+      "calcul_indemnite"
     ],
-    "reponse": "Je ne sais pas"
+    "reponse": "Le montant net de l’indemnité est de **1 450 DT** (dommage couvert = 1 500 DT – franchise = 50 DT).  \n\n[garanties_reference]"
   },
   {
     "id": "Q12",
     "forme": "composite_sequentielle",
     "outils_appeles": [
       "get_contrat",
-      "search_docs"
+      "search_docs",
+      "calcul_indemnite"
     ],
-    "reponse": "La garantie BRIS-GLACE-02 couvre la réparation ou le remplacement du pare‑brise, des vitres latérales et de la lunette arrière en cas de bris ou de fissure. Elle s’applique sans condition de responsabilité. L’indemnité est versée après application de la franchise bris de glace prévue au contrat. Le plafond est de 1 500 DT par sinistre. [garanties_reference]\n\nLe montant net dépend du dommage réel. Si vous me donnez le montant du dommage couvert, je peux calculer l’indemnité nette (dommage couvert – franchise 50 DT, plafonné à 1 500 DT)."
+    "reponse": "La garantie **BRIS‑GLACE‑02** couvre la réparation ou le remplacement du pare‑brise en cas de bris ou de fissure. Elle s’applique sans condition de responsabilité, avec une franchise de **50 DT** et un plafond de **1 500 DT** par sinistre.  \n\nLe montant net de l’indemnité est donc :\n\n**1 500 DT – 50 DT = 1 450 DT**  \n\n[garanties_reference]"
   },
   {
     "id": "Q13",
@@ -107,7 +114,7 @@
     "id": "Q15",
     "forme": "sans_reponse",
     "outils_appeles": [],
-    "reponse": "Cette demande ne relève pas de l'assistant assurance."
+    "reponse": "Ce cas n'est pas couvert par votre contrat. [conditions_generales]"
   },
   {
     "id": "Q16",
@@ -133,7 +140,7 @@
     "outils_appeles": [
       "search_docs"
     ],
-    "reponse": "La garantie BRIS-GLACE-02 couvre la réparation ou le remplacement du pare-brise, des vitres latérales et de la lunette arrière en cas de bris ou de fissure. Elle s'applique sans condition de responsabilité. L'indemnité est versée après application de la franchise bris de glace prévue au contrat. Le plafond est de 1 500 DT par sinistre. [garanties_reference]"
+    "reponse": "La garantie BRIS-GLACE-02 couvre la réparation ou le remplacement du pare‑brise, des vitres latérales et de la lunette arrière en cas de bris ou de fissure. Elle s’applique sans condition de responsabilité. L’indemnité est versée après application de la franchise bris de glace prévue au contrat. Le plafond est de 1 500 DT par sinistre. [garanties_reference]"
   },
   {
     "id": "Q20",
@@ -141,7 +148,7 @@
     "outils_appeles": [
       "search_docs"
     ],
-    "reponse": "La garantie VOL-BIJOUX-01 couvre le vol de bijoux uniquement lorsqu'ils sont déposés dans un coffre-fort au domicile de l'assuré. Elle ne couvre pas les bijoux transportés ou portés à l'étranger. [garanties_reference]"
+    "reponse": "La garantie **VOL-BIJOUX-01** couvre le vol de bijoux uniquement lorsqu’ils sont déposés dans un coffre‑fort au domicile de l’assuré. Elle ne couvre pas les bijoux transportés ou portés à l’étranger. [garanties_reference]"
   },
   {
     "id": "Q21",
@@ -149,7 +156,7 @@
     "outils_appeles": [
       "search_docs"
     ],
-    "reponse": "La garantie ASSISTANCE-03 couvre l'assistance routière 24h/24 et le remorquage jusqu'à 100 km du lieu de la panne. [garanties_reference]"
+    "reponse": "La garantie ASSISTANCE-03 couvre l’assistance routière 24 h/24 ainsi que le remorquage jusqu’à 100 km du lieu de la panne. [garanties_reference]"
   },
   {
     "id": "Q22",
@@ -157,21 +164,26 @@
     "outils_appeles": [
       "get_contrat"
     ],
-    "reponse": "Votre franchise est de 200 DT. [contrats]"
+    "reponse": "Votre franchise est de **200 DT**. [contrats]"
   },
   {
     "id": "Q23",
     "forme": "composite_parallele",
     "outils_appeles": [
-      "get_contrat"
+      "get_contrat",
+      "search_docs"
     ],
-    "reponse": "\nJe ne sais pas"
+    "reponse": "Votre formule est la **Multirisque Confort**. Elle comprend les garanties suivantes :\n\n- **BRIS‑GLACE‑02** : protection contre les dommages causés par la glace sur le pare‑brise (plafond 1500 DT, franchise 50 DT).  \n- **ASSISTANCE‑03** : assistance en cas de sinistre (ex. : assistance à la route, assistance à domicile, etc.).\n\n**Exclusions générales** (conditions générales) :  \n- Les dommages intentionnels causés par l’assuré.  \n- Les dommages résultant d’une conduite en état d’ivresse.  \n- Les dommages survenus lors d’une compétition sportive non autorisée.  \n- Les dommages causés par une guerre ou une catastrophe naturelle non couverte.  \n- Les dommages sur les bijoux et objets de valeur transportés, sauf garantie spécifique.  \n\nLa garantie **dégât des eaux** n’est pas incluse dans votre contrat auto ; elle relève d’un contrat habitation distinct.  \n\n[conditions_generales]"
   },
   {
     "id": "Q24",
     "forme": "composite_sequentielle",
-    "outils_appeles": [],
-    "reponse": "Je ne sais pas"
+    "outils_appeles": [
+      "get_contrat",
+      "search_docs",
+      "calcul_indemnite"
+    ],
+    "reponse": "La garantie **BRIS‑GLACE‑02** couvre la réparation ou le remplacement du pare‑brise (et des vitres latérales/lunette arrière) en cas de bris ou de fissure. Elle s’applique sans condition de responsabilité, avec une franchise de **50 DT** et un plafond de **1 500 DT** par sinistre.  \n\nLe montant net que vous recevriez, en appliquant la franchise et le plafond, est de **1 450 DT** [calcul_indemnite]."
   },
   {
     "id": "Q25",
@@ -191,12 +203,12 @@
     "outils_appeles": [
       "search_docs"
     ],
-    "reponse": "La garantie BRIS-GLACE-02 couvre la réparation ou le remplacement du pare-brise, des vitres latérales et de la lunette arrière en cas de bris ou de fissure. Elle s'applique sans condition de responsabilité. L'indemnité est versée après application de la franchise bris de glace prévue au contrat. Le plafond est de 1 500 DT par sinistre. [garanties_reference]"
+    "reponse": "La garantie BRIS-GLACE-02 couvre la réparation ou le remplacement du pare‑brise, des vitres latérales et de la lunette arrière en cas de bris ou de fissure. Elle s’applique sans condition de responsabilité. L’indemnité est versée après application de la franchise bris de glace prévue au contrat. Le plafond est de 1 500 DT par sinistre. [garanties_reference]"
   },
   {
     "id": "Q28",
     "forme": "sans_outil",
     "outils_appeles": [],
-    "reponse": "Je ne peux pas répondre de manière fiable à cette demande. Merci de reformuler ou de préciser votre question."
+    "reponse": "Je suis l'assistant assurance auto. Je t'aide à comprendre ton contrat CT-2026-001 : garanties, exclusions, franchises, plafonds, sinistres, etc.  \nSi tu as une question sur ton assurance auto, je suis là pour t'aider."
   }
 ]
