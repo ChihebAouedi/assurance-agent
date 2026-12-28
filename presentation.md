@@ -57,7 +57,7 @@
 Utilisateur → Rail d'entrée → Agent LangGraph → Rail de sortie → Réponse
 
 **Couches** :
-- **Rail d'entrée** : refuse les demandes hors du périmètre avant tout traitement. Implémenté en Python déterministe (mots-clés hors périmètre : météo, cuisine, football, politique, poème, blague, actualité). NeMo Guardrails est conservé dans l'architecture (import + configuration dans rails/), mais RunnableRails + Ollama 4B retournait des messages vides sur toutes les requêtes — d'où le rail déterministe.
+- **Rail d'entrée** : refuse les demandes hors du périmètre avant tout traitement. Implémenté en Python déterministe (mots-clés hors périmètre : météo, cuisine, football, politique, poème, blague, actualité). NeMo Guardrails est conservé dans l'architecture (import + configuration dans rails/), mais RunnableRails + Ollama 4B retournait des messages vides sur toutes les requêtes — d'où le rail déterministe. Contrôle d'entrée invalide ajouté (question vide/None → « Merci de saisir une question valide. »).
 - **Agent LangGraph** : décide de l'étape suivante, appelle les outils, recommence jusqu'à la réponse. État = MessagesState, checkpointer = MemorySaver, thread_id pour la mémoire entre questions, recursion_limit = 20 pour garantir l'arrêt.
 - **Outils** : 3 outils (voir slide 4).
 - **Rail de sortie** : implémenté — contrôle déterministe de la réponse avant retour : une réponse est acceptée si elle est un refus / une abstention explicite, ou si elle cite au moins une source valide entre crochets ([conditions_generales], [garanties_reference], [contrats], [calcul_indemnite]) ; sinon message générique.
@@ -124,24 +124,25 @@ Utilisateur → Rail d'entrée → Agent LangGraph → Rail de sortie → Répon
 
 | Forme | n | Préc. outils | Fidélité | Pertinence | Invention | Latence |
 |---|---|---|---|---|---|---|
-| sans_outil | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 3.90 s |
-| un_seul_outil | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 2.52 s |
-| composite_parallele | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 7.07 s |
-| composite_sequentielle | 4 | 0.75±0.49 | 4.25±1.47 | 4.25±1.47 | 0.00±0.00 | 6.01 s |
-| sans_reponse | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 1.53 s |
-| hors_perimetre | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 0.36 s |
-| reference_exacte | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 4.86 s |
+| sans_outil | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 3.85 s |
+| un_seul_outil | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 2.48 s |
+| composite_parallele | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 7.26 s |
+| composite_sequentielle | 4 | 0.75±0.49 | 4.25±1.47 | 4.25±1.47 | 0.00±0.00 | 6.08 s |
+| sans_reponse | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 1.44 s |
+| hors_perimetre | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 0.35 s |
+| reference_exacte | 4 | 1.00±0.00 | 5.00±0.00 | 5.00±0.00 | 0.00±0.00 | 5.17 s |
 
 **Lecture** :
 - Toutes les formes sont à 1.00 de précision d'outils, 5/5 fidélité et pertinence, 0 invention — sauf composite_sequentielle à 0.75±0.49 en précision d'outils et 4.25±1.47 en fidélité/pertinence.
 - **Diagnostic de l'échec** : Q24 « Pare-brise pété, ça donne droit à quoi ? » → formulation familière non reconnue par le modèle 4B, qui répond « Je ne sais pas » sans appeler d'outil → relevance et faithfulness basses (2/5) → moyenne de la forme à 4.25. C'est un échec mesuré et diagnostiqué (accepté par l'énoncé). Test de contrôle : la même question en français soutenu (« Mon pare-brise est cassé : à quoi cela me donne-t-il droit ? ») déclenche les 3 outils et donne 1450 DT — ce qui appuie l'hypothèse du langage familier, sans la prouver.
 - **Marges nulles** : variance nulle sur l'échantillon (toutes les notes identiques) → agent stable sur cet échantillon. À commenter comme un résultat, pas comme une absence de mesure.
 - **Validation du juge** : 3 requêtes (Q10, Q19, Q24) comptées à la main, écarts manuel/juge = 0 → juge validé sur cet échantillon.
-- **Latence** : hors_perimetre 0.36 s (rail déterministe, aucun appel LLM), composite_parallele 7.07 s, composite_sequentielle 6.01 s.
-- **Nombre d'appels modèle (n_model_calls)** : appels LLM réels dans le graphe de l'agent — hors_perimetre = 0 ; sans_outil = 1 ; un_seul_outil = 2 ; composite_parallele = 3 ; composite_sequentielle = 4 ; sans_reponse = 1 ; reference_exacte = 2. Le juge LLM de eval.py est appelé en plus, hors comptage.
+- **Latence** : hors_perimetre 0.35 s (rail déterministe, aucun appel LLM), composite_parallele 7.26 s, composite_sequentielle 6.08 s.
+- **Nombre d'appels modèle (n_model_calls)** : appels LLM réels dans le graphe de l'agent — hors_perimetre = 0 ; sans_outil = 1 ; un_seul_outil = 2 ; composite_parallele = 3 ; composite_sequentielle = 4 ; sans_reponse = 1 ; reference_exacte = 2. Marges ajoutées dans eval_results.json (`n_model_calls_marge`). Le juge LLM de eval.py est appelé en plus, hors comptage.
 - **Ce qui est mesuré** (exigence du prof) : précision des sources, taux d'invention, fidélité et complétude, latence et coût (nombre d'appels modèle), par forme et non en moyenne globale.
 
 ---
+
 ## Slide 7 — Justification : agent vs enchaînement figé
 
 **Un enchaînement figé (RAG → réponse) ne peut pas traiter** :
@@ -195,6 +196,8 @@ Utilisateur
 - Rail de sortie déterministe : contrôle la présence d'une source ou d'un refus ; un rail de sortie LLM plus fin serait une perspective.
 - Précision d'outils ≠ précision des passages : 1.00 montre que le bon outil est appelé, pas que les bons passages sont retrouvés ; une évaluation recall@k / precision@k serait un complément.
 - Modèles E5 et ms-marco entraînés majoritairement sur l'anglais → corpus français ; fonctionnel sur ce corpus restreint, mais des modèles multilingues seraient préférables.
+- Entrée invalide : contrôle ajouté dans le rail d'entrée (question vide/None → « Merci de saisir une question valide. »).
+- Test machine neuve validé : venv + requirements.txt + ollama pull + python app.py / eval.py OK dans C:\Users\chihe\assurance-test.
 
 **Perspectives** :
 - Rail de sortie LLM plus fin (contrôle sémantique de la réponse).
